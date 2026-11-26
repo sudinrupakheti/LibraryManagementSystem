@@ -54,7 +54,10 @@ bookRoute
   })
   .put(protect, checkAdmin, async (req, res) => {
     try {
-      const result = await Book.findById(req.params.id);
+      const result = await Book.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+        runValidators: true
+      });
       if (!result) {
         return res.status(404).json({ success: false, message: 'Book not found' });
       }

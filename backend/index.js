@@ -20,9 +20,6 @@ app.use('/borrow', borrowRoute)
 app.use('/user', userRoute)
 
 await connectDB();
-app.listen(process.env.PORT, () =>
-  console.log(`Server on ${process.env.PORT}`),
-);
 
 app.use((err, req, res, next) => {
   console.error('Error:', err.message);
@@ -31,3 +28,11 @@ app.use((err, req, res, next) => {
   }
   res.status(500).json({ success: false, message: 'Server error' });
 });
+
+export default app;
+
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+  app.listen(process.env.PORT || 8000, () =>
+    console.log(`Server on ${process.env.PORT || 8000}`),
+  );
+}

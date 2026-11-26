@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const Users = () => {
   const [users, setUsers] = useState([]);
 
@@ -10,7 +12,7 @@ const Users = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/user');
+      const response = await axios.get(`${API}/user`);
       setUsers(response.data.result);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -21,7 +23,7 @@ const Users = () => {
   const handleDelete = async (userId) => {
     if (window.confirm('Are you sure you want to delete this user? This will also delete all their borrow records.')) {
       try {
-        await axios.delete(`http://localhost:8000/user/${userId}`);
+        await axios.delete(`${API}/user/${userId}`);
         fetchUsers();
         alert('User deleted successfully!');
       } catch (error) {

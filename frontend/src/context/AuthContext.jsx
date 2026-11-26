@@ -1,6 +1,8 @@
 import { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -16,7 +18,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/me');
+      const response = await axios.get(`${API}/me`);
       setUser(response.data.result);
     } catch (error) {
       console.error('Error fetching user:', error);
@@ -25,7 +27,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const login = async (email, password) => {
-    const response = await axios.post('http://localhost:8000/login', { email, password });
+    const response = await axios.post(`${API}/login`, { email, password });
     const { token, result } = response.data;
     localStorage.setItem('token', token);
     setToken(token);
@@ -33,7 +35,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (name, email, password) => {
-    await axios.post('http://localhost:8000/register', { name, email, password });
+    await axios.post(`${API}/register`, { name, email, password });
   };
 
   const logout = () => {

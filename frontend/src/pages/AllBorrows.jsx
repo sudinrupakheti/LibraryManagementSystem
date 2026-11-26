@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const AllBorrows = () => {
   const [borrows, setBorrows] = useState([]);
 
@@ -10,7 +12,7 @@ const AllBorrows = () => {
 
   const fetchAllBorrows = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/borrow');
+      const response = await axios.get(`${API}/borrow`);
       setBorrows(response.data.result);
     } catch (error) {
       console.error('Error fetching borrows:', error);
