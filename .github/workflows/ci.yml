@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      fail_demo:
+        description: 'Simulate a failing check (viva demo only)'
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -35,3 +41,9 @@ jobs:
       - name: Check backend syntax
         working-directory: backend
         run: node --check index.js
+
+      - name: Simulated failure (demo switch)
+        if: ${{ inputs.fail_demo }}
+        run: |
+          echo "Viva demo: intentionally failing this check to show CI catching an error."
+          exit 1
