@@ -5,12 +5,6 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      fail_demo:
-        description: 'Simulate a failing check (viva demo only)'
-        type: boolean
-        default: false
 
 jobs:
   build:
